@@ -50,8 +50,15 @@ if (!$errors && $file) {
         $errors[] = 'File type not allowed.';
     }
     if (!$errors) {
-        $finfo = new finfo(FILEINFO_MIME_TYPE);
-        $mime = $finfo->file($file['tmp_name']);
+        $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+        if (!in_array($mime, MIME_MAP[$ext] ?? [], true)) {
+            $errors[] = 'File content does not match its type.';
+        }
+        $active = db()->prepare("SELECT COUNT(*) FROM print_jobs WHERE user_id = ? AND status IN ('queued','printing')");
+        $active->execute([current_user()['id']]);
+        if ((int) $active->fetchColumn() >= 5) {
+            $errors[] = 'You already have 5 active print jobs.';
+        }
         if (!is_string($mime) || strpos($mime, 'application/octet-stream') === false && !preg_match('#^(application/|image/|text/)#', $mime)) {
             $errors[] = 'File content is not a valid document.';
         }
@@ -72,6 +79,10 @@ if ($errors) {
 }
 
 $db = db();
+if ((int) $db->query("SELECT GET_LOCK('qp_queue', 5)")->fetchColumn() !== 1) {
+    delete_job_file($storedName);
+    json_response(['ok' => false, 'errors' => ['The queue is busy. Please try again.']], 503);
+}
 $queueNo = generate_queue_no($db);
 $estimated = estimate_ready($db, (int) $copies);
 
@@ -89,6 +100,8 @@ $stmt->execute([
     $notes !== '' ? $notes : null,
     $estimated,
 ]);
+
+$db->query("SELECT RELEASE_LOCK('qp_queue')");
 
 json_response([
     'ok' => true,

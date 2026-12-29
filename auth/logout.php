@@ -1,5 +1,9 @@
 <?php
 require_once dirname(__DIR__) . '/backend/includes/bootstrap.php';
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    redirect(BASE_URL . '/index.php');
+}
+verify_csrf();
 
 $_SESSION = [];
 if (ini_get('session.use_cookies')) {

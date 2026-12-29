@@ -9,6 +9,7 @@
   var uploadBtn = document.getElementById('upload-btn');
   var prevStatuses = {};
   var firstLoad = true;
+  var lastHtml = '';
 
   var STATUS_LABEL = {
     queued: 'Queued',
@@ -74,7 +75,7 @@
   }
 
   function jobCard(job) {
-    var cancellable = job.status === 'queued' || job.status === 'printing';
+    var cancellable = job.status === 'queued';
     var html = '<article class="job-card" data-status="' + esc(job.status) + '">';
     html += '<div class="job-top">';
     html += '<span class="job-queue">' + esc(job.queue_no) + '</span>';
@@ -108,7 +109,10 @@
         delete prevStatuses[id];
       }
     });
-    list.innerHTML = jobs.map(jobCard).join('');
+    var html = jobs.map(jobCard).join('');
+    if (html !== lastHtml || firstLoad) {
+      list.innerHTML = lastHtml = html;
+    }
     empty.classList.toggle('hidden', jobs.length > 0);
     firstLoad = false;
   }

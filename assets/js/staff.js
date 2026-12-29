@@ -78,7 +78,10 @@
       html += '<p class="job-notes">&ldquo;' + esc(job.notes) + '&rdquo;</p>';
     }
     html += '<p class="job-est"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Est. ready: ' + esc(formatDate(job.estimated_ready)) + '</p>';
-    html += '<div class="job-actions" style="margin-top:.8rem">';
+    html += '<div class="job-actions mt-sm">';
+    if (job.status !== 'completed') {
+      html += '<a class="btn btn-outline" href="' + base + '/staff/download.php?id=' + Number(job.id) + '"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Download</a>';
+    }
     if (action) {
       html += '<button class="btn ' + action.className + '" data-advance="' + job.id + '" data-next="' + action.next + '" type="button">' + action.label + '</button>';
     }

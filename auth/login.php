@@ -2,23 +2,28 @@
 require_once dirname(__DIR__) . '/backend/includes/bootstrap.php';
 
 if (current_user()) {
-    redirect(current_user()['role'] === 'staff' ? BASE_URL . '/staff/dashboard.php' : BASE_URL . '/student/dashboard.php');
+  redirect(current_user()['role'] === 'staff' ? BASE_URL . '/staff/dashboard.php' : BASE_URL . '/student/dashboard.php');
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verify_csrf();
-    $email = trim((string) ($_POST['email'] ?? ''));
-    $password = (string) ($_POST['password'] ?? '');
-    $stmt = db()->prepare('SELECT * FROM users WHERE email = ?');
-    $stmt->execute([$email]);
-    $user = $stmt->fetch();
-    if ($user && password_verify($password, $user['password_hash'])) {
-        session_regenerate_id(true);
-        $_SESSION['user_id'] = $user['id'];
-        flash('success', 'Welcome back, ' . $user['name'] . '!');
-        redirect($user['role'] === 'staff' ? BASE_URL . '/staff/dashboard.php' : BASE_URL . '/student/dashboard.php');
-    }
-    flash('error', 'Invalid email or password.');
+  verify_csrf();
+  $email = trim((string) ($_POST['email'] ?? ''));
+  $password = (string) ($_POST['password'] ?? '');
+  if (login_blocked($email)) {
+    flash('error', 'Too many attempts. Try again after 15 minutes.');
+    redirect(BASE_URL . '/auth/login.php');
+  }
+  $stmt = db()->prepare('SELECT * FROM users WHERE email = ?');
+  $stmt->execute([$email]);
+  $user = $stmt->fetch();
+  if ($user && password_verify($password, $user['password_hash'])) {
+    session_regenerate_id(true);
+    $_SESSION['user_id'] = $user['id'];
+    flash('success', 'Welcome back, ' . $user['name'] . '!');
+    redirect($user['role'] === 'staff' ? BASE_URL . '/staff/dashboard.php' : BASE_URL . '/student/dashboard.php');
+  }
+  record_failed_login($email);
+  flash('error', 'Invalid email or password.');
 }
 
 $pageTitle = 'Log in';

@@ -2,44 +2,44 @@
 require_once dirname(__DIR__) . '/backend/includes/bootstrap.php';
 
 if (current_user()) {
-    redirect(BASE_URL . '/student/dashboard.php');
+  redirect(BASE_URL . (current_user()['role'] === 'staff' ? '/staff' : '/student') . '/dashboard.php');
 }
 
 $errors = [];
 $old = ['name' => '', 'email' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verify_csrf();
-    $old['name'] = trim((string) ($_POST['name'] ?? ''));
-    $old['email'] = trim((string) ($_POST['email'] ?? ''));
-    $password = (string) ($_POST['password'] ?? '');
-    $confirm = (string) ($_POST['confirm'] ?? '');
+  verify_csrf();
+  $old['name'] = trim((string) ($_POST['name'] ?? ''));
+  $old['email'] = trim((string) ($_POST['email'] ?? ''));
+  $password = (string) ($_POST['password'] ?? '');
+  $confirm = (string) ($_POST['confirm'] ?? '');
 
-    if ($old['name'] === '' || mb_strlen($old['name']) > 100) {
-        $errors[] = 'Please enter your name (max 100 characters).';
+  if ($old['name'] === '' || mb_strlen($old['name']) > 100) {
+    $errors[] = 'Please enter your name (max 100 characters).';
+  }
+  if (!filter_var($old['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($old['email']) > 150) {
+    $errors[] = 'Please enter a valid email address.';
+  }
+  if (strlen($password) < 8) {
+    $errors[] = 'Password must be at least 8 characters.';
+  }
+  if ($password !== $confirm) {
+    $errors[] = 'Passwords do not match.';
+  }
+  if (!$errors) {
+    $stmt = db()->prepare('SELECT id FROM users WHERE email = ?');
+    $stmt->execute([$old['email']]);
+    if ($stmt->fetch()) {
+      $errors[] = 'That email is already registered.';
     }
-    if (!filter_var($old['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($old['email']) > 150) {
-        $errors[] = 'Please enter a valid email address.';
-    }
-    if (strlen($password) < 8) {
-        $errors[] = 'Password must be at least 8 characters.';
-    }
-    if ($password !== $confirm) {
-        $errors[] = 'Passwords do not match.';
-    }
-    if (!$errors) {
-        $stmt = db()->prepare('SELECT id FROM users WHERE email = ?');
-        $stmt->execute([$old['email']]);
-        if ($stmt->fetch()) {
-            $errors[] = 'That email is already registered.';
-        }
-    }
-    if (!$errors) {
-        $stmt = db()->prepare("INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'student')");
-        $stmt->execute([$old['name'], $old['email'], password_hash($password, PASSWORD_DEFAULT)]);
-        flash('success', 'Account created. You can now log in.');
-        redirect(BASE_URL . '/auth/login.php');
-    }
+  }
+  if (!$errors) {
+    $stmt = db()->prepare("INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'student')");
+    $stmt->execute([$old['name'], $old['email'], password_hash($password, PASSWORD_DEFAULT)]);
+    flash('success', 'Account created. You can now log in.');
+    redirect(BASE_URL . '/auth/login.php');
+  }
 }
 
 $pageTitle = 'Register';
