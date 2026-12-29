@@ -59,9 +59,7 @@ if (!$errors && $file) {
         if ((int) $active->fetchColumn() >= 5) {
             $errors[] = 'You already have 5 active print jobs.';
         }
-        if (!is_string($mime) || strpos($mime, 'application/octet-stream') === false && !preg_match('#^(application/|image/|text/)#', $mime)) {
-            $errors[] = 'File content is not a valid document.';
-        }
+
     }
     if (!$errors) {
         if (!is_dir(UPLOAD_DIR)) {

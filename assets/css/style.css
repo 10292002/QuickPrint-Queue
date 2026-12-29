@@ -794,11 +794,13 @@ input[type="file"] {
 }
 
 @keyframes pulse {
+
   0%,
   100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: .45;
     transform: scale(.8);
@@ -912,10 +914,12 @@ input[type="file"] {
 }
 
 @keyframes pill-glow {
+
   0%,
   100% {
     box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 45%, transparent);
   }
+
   50% {
     box-shadow: 0 0 0 6px transparent;
   }
@@ -1172,6 +1176,7 @@ input[type="file"] {
 }
 
 @media (max-width: 880px) {
+
   .hero-grid,
   .dash-grid {
     grid-template-columns: 1fr;
@@ -1256,6 +1261,7 @@ input[type="file"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

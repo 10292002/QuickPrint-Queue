@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ((int) $job['user_id'] !== (int) $user['id'] && $user['role'] !== 'staff') {
             json_response(['ok' => false, 'error' => 'forbidden'], 403);
         }
-                $allowed = $user['role'] === 'staff' ? ['queued', 'printing'] : ['queued'];
+        $allowed = $user['role'] === 'staff' ? ['queued', 'printing'] : ['queued'];
         if (!in_array($job['status'], $allowed, true)) {
             json_response(['ok' => false, 'error' => 'not_cancellable'], 409);
         }
@@ -62,7 +62,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         delete_job_file($job['stored_name']);
         json_response(['ok' => true]);
     }
-    }
 
     if ($action === 'advance') {
         if ($user['role'] !== 'staff') {
@@ -72,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!isset($flow[$job['status']])) {
             json_response(['ok' => false, 'error' => 'cannot_advance'], 409);
         }
-                $update = $db->prepare('UPDATE print_jobs SET status = ? WHERE id = ? AND status = ?');
+        $update = $db->prepare('UPDATE print_jobs SET status = ? WHERE id = ? AND status = ?');
         $update->execute([$flow[$job['status']], $jobId, $job['status']]);
         if (!$update->rowCount()) {
             json_response(['ok' => false, 'error' => 'status_changed'], 409);

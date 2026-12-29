@@ -81,7 +81,7 @@ function redirect(string $path): void
 function generate_queue_no(PDO $db): string
 {
     $prefix = 'Q' . date('md') . '-';
-    $stmt = $db->prepare('SELECT COUNT(*) FROM print_jobs WHERE queue_no LIKE ?');
+    $stmt = $db->prepare("SELECT COALESCE(MAX(CAST(SUBSTRING_INDEX(queue_no, '-', -1) AS UNSIGNED)), 0) FROM print_jobs WHERE queue_no LIKE ?");
     $stmt->execute([$prefix . '%']);
     $next = ((int) $stmt->fetchColumn()) + 1;
     return $prefix . str_pad((string) $next, 3, '0', STR_PAD_LEFT);
