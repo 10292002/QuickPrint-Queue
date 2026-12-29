@@ -8,6 +8,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 verify_csrf();
 
+if (empty(current_user()['rules_accepted_at'])) {
+    json_response(['ok' => false, 'errors' => ['Accept the shop rules first.']], 403);
+}
+
 $errors = [];
 
 $copies = filter_input(INPUT_POST, 'copies', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 100]]);
@@ -54,11 +58,7 @@ if (!$errors && $file) {
         if (!in_array($mime, MIME_MAP[$ext] ?? [], true)) {
             $errors[] = 'File content does not match its type.';
         }
-        $active = db()->prepare("SELECT COUNT(*) FROM print_jobs WHERE user_id = ? AND status IN ('queued','printing')");
-        $active->execute([current_user()['id']]);
-        if ((int) $active->fetchColumn() >= 5) {
-            $errors[] = 'You already have 5 active print jobs.';
-        }
+        
 
     }
     if (!$errors) {
@@ -80,6 +80,13 @@ $db = db();
 if ((int) $db->query("SELECT GET_LOCK('qp_queue', 5)")->fetchColumn() !== 1) {
     delete_job_file($storedName);
     json_response(['ok' => false, 'errors' => ['The queue is busy. Please try again.']], 503);
+}
+$active = $db->prepare("SELECT COUNT(*) FROM print_jobs WHERE user_id = ? AND status IN ('queued','printing')");
+$active->execute([current_user()['id']]);
+if ((int) $active->fetchColumn() >= 5) {
+    $db->query("SELECT RELEASE_LOCK('qp_queue')");
+    delete_job_file($storedName);
+    json_response(['ok' => false, 'errors' => ['You already have 5 active print jobs.']], 422);
 }
 $queueNo = generate_queue_no($db);
 $estimated = estimate_ready($db, (int) $copies);

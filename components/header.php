@@ -7,13 +7,13 @@ $base = BASE_URL;
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title><?= e($pageTitle ?? 'Home') ?> · QuickPrint Queue</title>
-  <link rel="stylesheet" href="<?= e($base) ?>/assets/css/style.css">
-  <link rel="stylesheet" href="<?= e($base) ?>/assets/css/enhance.css">
-  <script src="<?= e($base) ?>/assets/js/ux.js" defer></script>
-  <script src="<?= e($base) ?>/assets/js/theme.js" defer></script>
+  <link rel="stylesheet" href="<?= e($base) ?>/assets/css/app.css">
+  
+  <script src="<?= e($base) ?>/assets/js/app.js" defer></script>
+  
   <?php if ($user): ?>
     <meta name="csrf" content="<?= e(csrf_token()) ?>">
   <?php endif; ?>

@@ -75,5 +75,5 @@ require_once dirname(__DIR__) . '/components/header.php';
     <p id="jobs-empty" class="empty-state hidden">No print jobs yet. Upload your first file to get a queue number.</p>
   </div>
 </section>
-<script src="<?= e(BASE_URL) ?>/assets/js/student.js" defer></script>
+<?php if (empty($user['rules_accepted_at'])) { require dirname(__DIR__) . '/components/rules-modal.php'; } ?>
 <?php require_once dirname(__DIR__) . '/components/footer.php'; ?>

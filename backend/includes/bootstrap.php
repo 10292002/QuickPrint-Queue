@@ -17,6 +17,7 @@ require_once dirname(__DIR__) . '/config/app.php';
 require_once dirname(__DIR__) . '/config/database.php';
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/security.php';
+enforce_session_lifetime();
 
 if (PHP_SAPI !== 'cli') {
     send_security_headers();

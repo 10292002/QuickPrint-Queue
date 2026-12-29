@@ -6,6 +6,7 @@ if (current_user()) {
 $pageTitle = 'Skip the print queue';
 require_once __DIR__ . '/components/header.php';
 ?>
+<div class="loader" id="page-loader" role="status"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 18V6h20v12"/><path class="loader-sheet" d="M14 26h20v16H14z"/><path d="M6 18h36v16h-8v-8H14v8H6z"/></svg><p>QuickPrint Queue</p><span class="loader-bar"></span></div>
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">

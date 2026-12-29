@@ -28,5 +28,5 @@ require_once dirname(__DIR__) . '/components/header.php';
   </div>
   <p id="board-empty" class="empty-state hidden">No active jobs. New uploads from students will appear here in real time.</p>
 </section>
-<script src="<?= e(BASE_URL) ?>/assets/js/staff.js" defer></script>
+
 <?php require_once dirname(__DIR__) . '/components/footer.php'; ?>

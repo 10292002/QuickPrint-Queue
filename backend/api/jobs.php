@@ -9,6 +9,7 @@ if (!$user) {
 }
 
 $db = db();
+purge_old_records();
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $scope = (string) ($_GET['scope'] ?? 'mine');

@@ -10,6 +10,10 @@ $old = ['name' => '', 'email' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   verify_csrf();
+  if (register_blocked()) {
+    flash('error', 'Too many attempts. Try again after 15 minutes.');
+    redirect(BASE_URL . '/auth/register.php');
+  }
   $old['name'] = trim((string) ($_POST['name'] ?? ''));
   $old['email'] = trim((string) ($_POST['email'] ?? ''));
   $password = (string) ($_POST['password'] ?? '');
@@ -21,8 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if (!filter_var($old['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($old['email']) > 150) {
     $errors[] = 'Please enter a valid email address.';
   }
-  if (strlen($password) < 8) {
-    $errors[] = 'Password must be at least 8 characters.';
+  if (strlen($password) < 8 || strlen($password) > 72 || !preg_match('/[A-Za-z]/', $password) || !preg_match('/\d/', $password)) {
+    $errors[] = 'Password must be 8 to 72 characters with a letter and a number.';
   }
   if ($password !== $confirm) {
     $errors[] = 'Passwords do not match.';

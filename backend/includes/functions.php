@@ -22,7 +22,7 @@ function csrf_field(): string
 function verify_csrf(): void
 {
     $token = $_POST['csrf'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
-    if (!is_string($token) || !hash_equals($_SESSION['csrf'] ?? '', $token)) {
+    if (!is_string($token) || $token === '' || !hash_equals($_SESSION['csrf'] ?? '', $token)) {
         http_response_code(419);
         exit('Invalid request token.');
     }
@@ -47,7 +47,7 @@ function current_user(): ?array
     }
     static $user = null;
     if ($user === null) {
-        $stmt = db()->prepare('SELECT id, name, email, role FROM users WHERE id = ?');
+        $stmt = db()->prepare('SELECT id, name, email, role, rules_accepted_at FROM users WHERE id = ?');
         $stmt->execute([$_SESSION['user_id']]);
         $user = $stmt->fetch() ?: null;
     }

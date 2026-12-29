@@ -19,8 +19,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if ($user && password_verify($password, $user['password_hash'])) {
     session_regenerate_id(true);
     $_SESSION['user_id'] = $user['id'];
+    $_SESSION['login_at'] = time();
     flash('success', 'Welcome back, ' . $user['name'] . '!');
     redirect($user['role'] === 'staff' ? BASE_URL . '/staff/dashboard.php' : BASE_URL . '/student/dashboard.php');
+  }
+  if (!$user) {
+    password_hash($password, PASSWORD_DEFAULT);
   }
   record_failed_login($email);
   flash('error', 'Invalid email or password.');
