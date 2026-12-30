@@ -39,3 +39,14 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_attempt (email, ip, created_at)
 ) ENGINE=InnoDB;
+
+ALTER TABLE users
+  ADD COLUMN IF NOT EXISTS gender ENUM('female','male','other','unspecified') NOT NULL DEFAULT 'unspecified',
+  ADD COLUMN IF NOT EXISTS contact_no VARCHAR(20) NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS course_section VARCHAR(80) NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS printed_jobs INT UNSIGNED NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS printed_copies INT UNSIGNED NOT NULL DEFAULT 0;
+
+UPDATE users u SET
+  printed_jobs = (SELECT COUNT(*) FROM print_jobs p WHERE p.user_id = u.id AND p.status = 'completed'),
+  printed_copies = (SELECT COALESCE(SUM(p.copies), 0) FROM print_jobs p WHERE p.user_id = u.id AND p.status = 'completed');

@@ -9,15 +9,17 @@
       <h2 class="footer-heading">System</h2>
       <a class="footer-link" href="<?= e(BASE_URL) ?>/index.php#how">How it works</a>
       <a class="footer-link" href="<?= e(BASE_URL) ?>/auth/register.php">Create an account</a>
+      <button class="footer-link link-button" type="button" data-open="rules-view">Rules and Regulations</button>
     </div>
     <div>
       <h2 class="footer-heading">Contact</h2>
       <p class="footer-text">Campus Print Shop, Ground Floor</p>
-      <p class="footer-text">Mon–Sat · 8:00 AM – 6:00 PM</p>
+      <p class="footer-text">Mon–Sat, 8:00 AM to 6:00 PM</p>
     </div>
   </div>
   <p class="footer-note">&copy; <?= date('Y') ?> QuickPrint Queue. A technopreneurship project.</p>
 </footer>
+<?php require __DIR__ . '/popups.php'; ?>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
