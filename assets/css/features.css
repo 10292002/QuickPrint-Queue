@@ -26,3 +26,21 @@ button.nav-user:hover{background:var(--surface-2);color:var(--accent)}
 .brand>span::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--accent-2) 60%,transparent),transparent);transition:left .6s ease}
 .brand:hover>span{letter-spacing:.01em}
 .brand:hover>span::after{left:120%}
+.container{max-width:none;padding-inline:clamp(1rem,2.5vw,2.5rem)}
+.footer-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem}
+.footer-bar .footer-note{margin:0}
+.footer-bar .portfolio-link{margin:0;order:0}
+.side-panel{display:grid;gap:1rem;align-content:start;min-width:0}
+.side-card{padding:1.2rem}
+.side-card h2{display:flex;align-items:center;gap:.5rem;font-size:1.1rem;margin-bottom:.8rem}
+.side-card img{width:100%;max-width:240px;margin:0 auto .8rem;border-radius:var(--radius-sm)}
+@media(min-width:881px){
+.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.side-panel{grid-column:1/-1}
+.auth-card{max-width:760px;display:grid;grid-template-columns:1fr 1fr;column-gap:1rem;align-content:start}
+.auth-card>:not(.field){grid-column:1/-1}
+}
+@media(min-width:1180px){
+.dash-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.9fr)}
+.side-panel{grid-column:auto;position:sticky;top:84px}
+}

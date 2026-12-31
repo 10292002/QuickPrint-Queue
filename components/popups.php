@@ -1,16 +1,7 @@
 <dialog class="popup" id="rules-view" aria-labelledby="rules-view-title">
   <button class="popup-x" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
   <h2 id="rules-view-title">Rules and Regulations</h2>
-  <ol class="rules-list">
-    <li>Upload only documents that you have the right to print. Illegal or offensive content is prohibited.</li>
-    <li>Allowed files: PDF, Office files, JPG, PNG, and TXT, up to 10 MB each.</li>
-    <li>Maximum of 5 queued or printing jobs at one time.</li>
-    <li>Check copies, paper size, color, and sides before uploading.</li>
-    <li>Cancellation is allowed only while a job is queued.</li>
-    <li>Show your queue number at the counter. Do not share it.</li>
-    <li>Shop staff open your file to print it. Files are deleted after claiming or cancellation.</li>
-    <li>Claimed records are removed after one month.</li>
-  </ol>
+  <?php require __DIR__ . '/rules-list.php'; ?>
 </dialog>
 <?php if (current_user()): ?>
 <dialog class="popup" id="profile-modal" aria-labelledby="profile-title">

@@ -27,6 +27,7 @@ $icon = static fn (string $name, string $class = 'icon'): string => '<svg class=
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title><?= e($pageTitle ?? 'Home') ?> · QuickPrint Queue</title>
+  <link rel="icon" type="image/svg+xml" href="<?= e($base) ?>/assets/img/favicon.svg">
   <link rel="stylesheet" href="<?= e($base) ?>/assets/css/app.css">
   <link rel="stylesheet" href="<?= e($base) ?>/assets/css/features.css">
   <script src="<?= e($base) ?>/assets/js/app.js" defer></script>
@@ -45,7 +46,6 @@ $icon = static fn (string $name, string $class = 'icon'): string => '<svg class=
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="<?= e($base) ?>/index.php"><?= $icon('logo', 'icon icon-lg') ?><span>QuickPrint<span class="brand-accent">Queue</span></span></a>
-      <a class="portfolio-link" href="<?= e(PORTFOLIO_URL) ?>" target="_blank" rel="noopener noreferrer" aria-label="Portfolio website"><?= $icon('globe', 'icon icon-lg') ?></a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
         <?= $icon('menu', 'icon icon-open') ?><?= $icon('close', 'icon icon-close') ?>
       </button>
@@ -54,9 +54,7 @@ $icon = static fn (string $name, string $class = 'icon'): string => '<svg class=
           <?php if ($user['role'] === 'staff'): ?>
             <a class="nav-link" href="<?= e($base) ?>/staff/dashboard.php"><?= $icon('list') ?>Queue Board</a>
             <a class="nav-link" href="<?= e($base) ?>/staff/users.php"><?= $icon('user') ?>Users</a>
-          <?php else: ?>
-            <a class="nav-link" href="<?= e($base) ?>/student/dashboard.php"><?= $icon('file') ?>My Prints</a>
-          <?php endif; ?>
+                    <?php endif; ?>
           <button class="nav-user" type="button" data-open="profile-modal"><?= $icon('user') ?><?= e($user['name']) ?></button>
           <form method="post" action="<?= e($base) ?>/auth/logout.php">
             <?= csrf_field() ?>

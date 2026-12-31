@@ -50,3 +50,5 @@ ALTER TABLE users
 UPDATE users u SET
   printed_jobs = (SELECT COUNT(*) FROM print_jobs p WHERE p.user_id = u.id AND p.status = 'completed'),
   printed_copies = (SELECT COALESCE(SUM(p.copies), 0) FROM print_jobs p WHERE p.user_id = u.id AND p.status = 'completed');
+
+UPDATE users SET rules_accepted_at = NULL WHERE role = 'student';

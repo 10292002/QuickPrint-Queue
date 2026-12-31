@@ -90,4 +90,35 @@
       row.classList.toggle('hidden', !row.querySelector('.user-main').textContent.toLowerCase().includes(term));
     });
   });
+
+  byId('batch-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.target;
+    const button = byId('upload-btn');
+    const errors = byId('upload-errors');
+    const success = byId('upload-success');
+    const files = [...byId('file').files];
+    const queued = [];
+    const failed = [];
+    errors.classList.add('hidden');
+    success.classList.add('hidden');
+    if (!files.length) failed.push('Please choose a file to upload.');
+    button.disabled = true;
+    for (const file of files) {
+      const body = new FormData(form);
+      body.set('file', file);
+      try {
+        const data = await (await fetch(form.getAttribute('action'), { method: 'POST', body, credentials: 'same-origin', headers: { 'X-CSRF-Token': csrf } })).json();
+        data.ok ? queued.push(data.queue_no + ': ' + file.name) : failed.push(file.name + ': ' + data.errors.join(' '));
+      } catch (error) {
+        failed.push(file.name + ': Upload failed. Check My queue before retrying.');
+      }
+    }
+    button.disabled = false;
+    [[success, queued], [errors, failed]].forEach(([box, lines]) => {
+      box.replaceChildren(...lines.map((line) => Object.assign(document.createElement('p'), { textContent: line })));
+      box.classList.toggle('hidden', !lines.length);
+    });
+    if (!failed.length) form.reset();
+  });
 })();
