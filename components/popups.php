@@ -13,7 +13,9 @@
     <div class="field"><label for="p-email">Email</label><input id="p-email" type="email" name="email" maxlength="150" required></div>
     <div class="field"><label for="p-gender">Gender</label><select id="p-gender" name="gender"><option value="unspecified">Prefer not to say</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></div>
     <div class="field"><label for="p-contact">Contact number</label><input id="p-contact" type="tel" name="contact_no" placeholder="09XXXXXXXXX" maxlength="13"></div>
+    <?php if (current_user()['role'] === 'staff'): ?><input type="hidden" name="course_section"><?php else: ?>
     <div class="field"><label for="p-course">Course and section</label><input id="p-course" name="course_section" maxlength="80"></div>
+    <?php endif; ?>
     <div class="field"><label for="p-current">Current password</label><input id="p-current" type="password" name="current_password" autocomplete="current-password"><span class="field-hint">Required to change email or password.</span></div>
     <div class="field"><label for="p-new">New password</label><input id="p-new" type="password" name="new_password" autocomplete="new-password" minlength="8"></div>
     <button class="btn btn-primary btn-block" type="submit">Save changes</button>

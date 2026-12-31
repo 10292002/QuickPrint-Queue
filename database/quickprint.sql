@@ -52,3 +52,9 @@ UPDATE users u SET
   printed_copies = (SELECT COALESCE(SUM(p.copies), 0) FROM print_jobs p WHERE p.user_id = u.id AND p.status = 'completed');
 
 UPDATE users SET rules_accepted_at = NULL WHERE role = 'student';
+
+CREATE TABLE IF NOT EXISTS settings (name VARCHAR(40) PRIMARY KEY, value VARCHAR(100) NOT NULL) ENGINE=InnoDB;
+INSERT IGNORE INTO settings (name, value) VALUES ('down_payment_copies', '20');
+ALTER TABLE print_jobs
+  ADD COLUMN IF NOT EXISTS pay_ref VARCHAR(20) NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS pay_status ENUM('none','submitted','verified') NOT NULL DEFAULT 'none';

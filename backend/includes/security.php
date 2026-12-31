@@ -15,9 +15,26 @@ const MIME_MAP = [
     'txt' => ['text/plain'],
 ];
 
+function is_safe_office(string $path, string $ext): bool
+{
+    $folders = ['docx' => 'word/', 'xlsx' => 'xl/', 'pptx' => 'ppt/'];
+    if (!isset($folders[$ext])) {
+        return true;
+    }
+    $zip = new ZipArchive();
+    if ($zip->open($path) !== true) {
+        return false;
+    }
+    $valid = $zip->locateName('[Content_Types].xml') !== false
+        && $zip->locateName($folders[$ext] . 'vbaProject.bin') === false
+        && $zip->locateName($folders[$ext] . ($ext === 'docx' ? 'document.xml' : ($ext === 'xlsx' ? 'workbook.xml' : 'presentation.xml'))) !== false;
+    $zip->close();
+    return $valid;
+}
+
 function send_security_headers(): void
 {
-    header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+    header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: DENY');
     header('Referrer-Policy: same-origin');
@@ -77,11 +94,11 @@ function purge_old_records(): void
         return;
     }
     $_SESSION['purged_at'] = time();
-    $old = db()->query("SELECT stored_name FROM print_jobs WHERE status = 'completed' AND updated_at < NOW() - INTERVAL 1 MONTH");
-    foreach ($old->fetchAll() as $job) {
+    $where = "status IN ('completed','cancelled') AND updated_at < NOW() - INTERVAL 1 MONTH";
+    foreach (db()->query("SELECT stored_name FROM print_jobs WHERE $where")->fetchAll() as $job) {
         delete_job_file($job['stored_name']);
     }
-    db()->exec("DELETE FROM print_jobs WHERE status = 'completed' AND updated_at < NOW() - INTERVAL 1 MONTH");
+    db()->exec("DELETE FROM print_jobs WHERE $where");
     db()->exec('DELETE FROM login_attempts WHERE created_at < NOW() - INTERVAL 1 DAY');
 }
 

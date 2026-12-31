@@ -54,6 +54,7 @@ $icon = static fn (string $name, string $class = 'icon'): string => '<svg class=
           <?php if ($user['role'] === 'staff'): ?>
             <a class="nav-link" href="<?= e($base) ?>/staff/dashboard.php"><?= $icon('list') ?>Queue Board</a>
             <a class="nav-link" href="<?= e($base) ?>/staff/users.php"><?= $icon('user') ?>Users</a>
+            <a class="nav-link" href="<?= e($base) ?>/staff/payments.php"><?= $icon('check') ?>Payments</a>
                     <?php endif; ?>
           <button class="nav-user" type="button" data-open="profile-modal"><?= $icon('user') ?><?= e($user['name']) ?></button>
           <form method="post" action="<?= e($base) ?>/auth/logout.php">

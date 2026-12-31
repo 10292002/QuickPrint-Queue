@@ -68,6 +68,7 @@ $selects = [
     </div>
     <div class="card side-card">
       <h2><?= $icon('check') ?>GCash payment</h2>
+      <p><a class="btn btn-outline btn-block" href="<?= e(BASE_URL) ?>/student/payment.php">Send reference number</a></p>
       <?php if (GCASH_NUMBER !== ''): ?>
         <?php if (is_file(dirname(__DIR__) . '/' . GCASH_QR)): ?>
           <img src="<?= e(BASE_URL . '/' . GCASH_QR) ?>" alt="GCash QR code">

@@ -49,7 +49,7 @@
         ['Role', user.role], ['Completed print jobs', user.printed_jobs], ['Copies printed', user.printed_copies],
         ['Active jobs', user.active_jobs], ['Cancelled jobs', user.cancelled_jobs],
         ['Registered', user.created_at], ['Rules accepted', user.rules_accepted_at || 'Not yet']
-      ].forEach(([label, value]) => {
+      ].filter(([label]) => user.role !== 'staff' || label !== 'Course and section').forEach(([label, value]) => {
         const term = document.createElement('dt');
         const detail = document.createElement('dd');
         term.textContent = label;

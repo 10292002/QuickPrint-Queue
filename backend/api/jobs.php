@@ -8,6 +8,7 @@ if (!$user) {
     json_response(['ok' => false, 'error' => 'unauthorized'], 401);
 }
 
+require_once dirname(__DIR__) . '/includes/payments.php';
 $db = db();
 purge_old_records();
 $columns = 'id, queue_no, file_name, copies, paper_size, print_color, sides, status, notes, estimated_ready, created_at';
@@ -15,6 +16,14 @@ $columns = 'id, queue_no, file_name, copies, paper_size, print_color, sides, sta
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     if (($_GET['scope'] ?? 'mine') === 'queue' && $user['role'] === 'staff') {
         $jobs = $db->query("SELECT $columns FROM print_jobs WHERE status IN ('queued','printing','ready') ORDER BY FIELD(status,'printing','ready','queued'), created_at ASC")->fetchAll();
+        $info = $db->prepare('SELECT u.id, u.name, p.pay_status FROM print_jobs p JOIN users u ON u.id = p.user_id WHERE p.id = ?');
+        foreach ($jobs as &$row) {
+            $info->execute([$row['id']]);
+            $owner = $info->fetch();
+            $held = $row['status'] === 'queued' && $owner['pay_status'] !== 'verified' && needs_payment((int) $owner['id']);
+            $row['file_name'] = ($held ? 'PAYMENT NEEDED · ' : '') . $owner['name'] . ' · ' . $row['file_name'];
+        }
+        unset($row);
         $stats = [];
         $count = $db->prepare('SELECT COUNT(*) FROM print_jobs WHERE status = ? AND DATE(created_at) = CURDATE()');
         foreach (['queued', 'printing', 'ready', 'completed'] as $status) {
@@ -70,6 +79,9 @@ if ($action === 'advance') {
     $flow = ['queued' => 'printing', 'printing' => 'ready', 'ready' => 'completed'];
     if (!isset($flow[$job['status']])) {
         json_response(['ok' => false, 'error' => 'cannot_advance'], 409);
+    }
+    if ($job['status'] === 'queued' && $job['pay_status'] !== 'verified' && needs_payment((int) $job['user_id'])) {
+        json_response(['ok' => false, 'error' => 'payment_required'], 409);
     }
     $next = $flow[$job['status']];
     $update = $db->prepare('UPDATE print_jobs SET status = ? WHERE id = ? AND status = ?');
