@@ -46,6 +46,7 @@ require_once dirname(__DIR__) . '/components/header.php';
       <div class="field">
         <label for="password">Password</label>
         <input type="password" id="password" name="password" autocomplete="current-password" required>
+        <p><a href="<?= e(BASE_URL) ?>/auth/forgot.php">Forgot password?</a></p>
       </div>
       <button class="btn btn-primary btn-block" type="submit">Log in</button>
       <p class="auth-alt">No account yet? <a href="<?= e(BASE_URL) ?>/auth/register.php">Register</a></p>

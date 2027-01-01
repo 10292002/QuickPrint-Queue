@@ -1,0 +1,21 @@
+.staff-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-items: start; padding-bottom: 3rem; }
+.staff-grid .stats-grid { grid-template-columns: repeat(2, 1fr); }
+.staff-grid .board { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); padding-bottom: 0; }
+#job-search { margin-top: .8rem; }
+.job-info { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3rem .8rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+.job-info dt { color: var(--text-soft); }
+.job-info dd { font-weight: 700; }
+.card-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.card-actions .btn { flex: 1; }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.pay-needed { color: var(--danger); }
+.pay-panel { padding: 1.2rem; display: grid; gap: .8rem; }
+.pay-panel h2 { display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; }
+.pay-limit { display: flex; gap: .5rem; margin-top: .4rem; }
+.pay-list { list-style: none; display: grid; gap: .6rem; }
+.pay-item { display: grid; gap: .25rem; padding: .8rem; background: var(--surface-2); border-radius: var(--radius-sm); overflow-wrap: anywhere; }
+@media (min-width: 640px) { .staff-grid .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 960px) {
+  .staff-grid { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); }
+  .pay-panel { position: sticky; top: 84px; }
+}

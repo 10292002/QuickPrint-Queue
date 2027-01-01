@@ -18,7 +18,7 @@ $icons = [
   'arrow' => '<path d="M5 12h14M12 5l7 7-7 7"/>',
   'globe' => '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10z"/>',
 ];
-$icon = static fn (string $name, string $class = 'icon'): string => '<svg class="' . $class . '" aria-hidden="true"><use href="#i-' . $name . '"/></svg>';
+$icon = static fn(string $name, string $class = 'icon'): string => '<svg class="' . $class . '" aria-hidden="true"><use href="#i-' . $name . '"/></svg>';
 ?>
 <!doctype html>
 <html lang="en">
@@ -32,6 +32,10 @@ $icon = static fn (string $name, string $class = 'icon'): string => '<svg class=
   <link rel="stylesheet" href="<?= e($base) ?>/assets/css/features.css">
   <script src="<?= e($base) ?>/assets/js/app.js" defer></script>
   <script src="<?= e($base) ?>/assets/js/features.js" defer></script>
+  <?php if ($user && $user['role'] === 'staff'): ?>
+    <link rel="stylesheet" href="<?= e($base) ?>/assets/css/history.css">
+    <script src="<?= e($base) ?>/assets/js/history.js" defer></script>
+  <?php endif; ?>
   <?php if ($user): ?>
     <meta name="csrf" content="<?= e(csrf_token()) ?>">
   <?php endif; ?>
@@ -45,20 +49,22 @@ $icon = static fn (string $name, string $class = 'icon'): string => '<svg class=
   </svg>
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="<?= e($base) ?>/index.php"><?= $icon('logo', 'icon icon-lg') ?><span>QuickPrint<span class="brand-accent">Queue</span></span></a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+      <a class="brand" href="<?= e($base) ?>/index.php"><?= $icon('logo', 'icon icon-lg') ?><span>QuickPrint<span
+        class="brand-accent">Queue</span></span></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links"
+        aria-label="Toggle menu">
         <?= $icon('menu', 'icon icon-open') ?><?= $icon('close', 'icon icon-close') ?>
       </button>
       <div class="nav-links" id="nav-links">
         <?php if ($user): ?>
           <?php if ($user['role'] === 'staff'): ?>
-            <a class="nav-link" href="<?= e($base) ?>/staff/dashboard.php"><?= $icon('list') ?>Queue Board</a>
+            <button class="nav-user" type="button" data-history><?= $icon('list') ?>Claimed History</button>
             <a class="nav-link" href="<?= e($base) ?>/staff/users.php"><?= $icon('user') ?>Users</a>
-            <a class="nav-link" href="<?= e($base) ?>/staff/payments.php"><?= $icon('check') ?>Payments</a>
-                    <?php endif; ?>
-          <button class="nav-user" type="button" data-open="profile-modal"><?= $icon('user') ?><?= e($user['name']) ?></button>
+          <?php endif; ?>
+          <button class="nav-user" type="button"
+            data-open="profile-modal"><?= $icon('user') ?><?= e($user['name']) ?></button>
           <form method="post" action="<?= e($base) ?>/auth/logout.php">
-            <?= csrf_field() ?>
+          <?= csrf_field() ?>
             <button class="btn btn-ghost" type="submit"><?= $icon('logout') ?>Log out</button>
           </form>
         <?php else: ?>
