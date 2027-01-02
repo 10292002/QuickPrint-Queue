@@ -1,0 +1,39 @@
+@media (prefers-reduced-motion: no-preference) {
+  .auth-wrap::before {
+    view-transition-name: auth-panel;
+    animation: none;
+  }
+
+  .auth-wrap .auth-card {
+    view-transition-name: auth-card;
+    animation: none;
+  }
+
+  ::view-transition-group(auth-panel),
+  ::view-transition-group(auth-card) {
+    animation-duration: .45s;
+    animation-timing-function: cubic-bezier(.65, 0, .35, 1);
+  }
+
+  ::view-transition-old(auth-card) {
+    animation: auth-out .2s ease-in both;
+  }
+
+  ::view-transition-new(auth-card) {
+    animation: auth-in .4s cubic-bezier(.2, .9, .3, 1.15) .18s both;
+  }
+}
+
+@keyframes auth-out {
+  to {
+    opacity: 0;
+    transform: translateX(-24px) scale(.98);
+  }
+}
+
+@keyframes auth-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px) scale(.98);
+  }
+}

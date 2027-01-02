@@ -69,3 +69,16 @@ INSERT IGNORE INTO claims (job_id, queue_no, user_name, file_name, copies, print
 SELECT p.id, p.queue_no, u.name, p.file_name, p.copies, p.print_color, p.updated_at FROM print_jobs p JOIN users u ON u.id = p.user_id WHERE p.status = 'completed';
 
 INSERT IGNORE INTO settings (name, value) VALUES ('price_bw', '0'), ('price_color', '0');
+
+ALTER TABLE users
+  ADD no_shows SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  ADD banned_until DATETIME DEFAULT NULL;
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  message VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_user (user_id, created_at),
+  CONSTRAINT fk_notice_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

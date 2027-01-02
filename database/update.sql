@@ -1,0 +1,14 @@
+USE quickprint_queue;
+
+ALTER TABLE users
+  ADD no_shows SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  ADD banned_until DATETIME DEFAULT NULL;
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  message VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_user (user_id, created_at),
+  CONSTRAINT fk_notice_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

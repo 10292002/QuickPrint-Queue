@@ -20,6 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     session_regenerate_id(true);
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['login_at'] = time();
+    require_once dirname(__DIR__) . '/backend/includes/notify.php';
+    login_alert($user);
     flash('success', 'Welcome back, ' . $user['name'] . '!');
     redirect($user['role'] === 'staff' ? BASE_URL . '/staff/dashboard.php' : BASE_URL . '/student/dashboard.php');
   }

@@ -94,6 +94,10 @@ if ($action === 'advance') {
             ->execute([$job['copies'], $job['user_id']]);
         delete_job_file($job['stored_name']);
     }
+    if ($next === 'ready') {
+        require_once dirname(__DIR__) . '/includes/notify.php';
+        notify((int) $job['user_id'], $job['queue_no'] . ' is ready for pickup.');
+    }
     json_response(['ok' => true, 'status' => $next]);
 }
 

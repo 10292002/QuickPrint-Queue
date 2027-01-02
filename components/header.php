@@ -30,6 +30,7 @@ $icon = static fn(string $name, string $class = 'icon'): string => '<svg class="
   <link rel="icon" type="image/svg+xml" href="<?= e($base) ?>/assets/img/favicon.svg">
   <link rel="stylesheet" href="<?= e($base) ?>/assets/css/app.css">
   <link rel="stylesheet" href="<?= e($base) ?>/assets/css/features.css">
+  <link rel="stylesheet" href="<?= e($base) ?>/assets/css/auth.css">
   <script src="<?= e($base) ?>/assets/js/app.js" defer></script>
   <script src="<?= e($base) ?>/assets/js/features.js" defer></script>
   <?php if ($user && $user['role'] === 'staff'): ?>
@@ -61,6 +62,7 @@ $icon = static fn(string $name, string $class = 'icon'): string => '<svg class="
             <button class="nav-user" type="button" data-history><?= $icon('list') ?>Claimed History</button>
             <a class="nav-link" href="<?= e($base) ?>/staff/users.php"><?= $icon('user') ?>Users</a>
           <?php endif; ?>
+          <a class="nav-link" href="<?= e($base) ?>/account/notifications.php"><?= $icon('bell') ?>Notifications</a>
           <button class="nav-user" type="button"
             data-open="profile-modal"><?= $icon('user') ?><?= e($user['name']) ?></button>
           <form method="post" action="<?= e($base) ?>/auth/logout.php">

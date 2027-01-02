@@ -9,6 +9,11 @@ verify_csrf();
 if (empty(current_user()['rules_accepted_at'])) {
     json_response(['ok' => false, 'errors' => ['Accept the shop rules first.']], 403);
 }
+$ban = db()->prepare('SELECT 1 FROM users WHERE id = ? AND banned_until > NOW()');
+$ban->execute([current_user()['id']]);
+if ($ban->fetch()) {
+    json_response(['ok' => false, 'errors' => ['Uploading is disabled on your account. Check Notifications.']], 403);
+}
 
 $errors = [];
 $copies = filter_input(INPUT_POST, 'copies', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 100]]);
